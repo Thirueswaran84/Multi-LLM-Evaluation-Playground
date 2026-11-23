@@ -1,0 +1,123 @@
+{
+  "info": {
+    "name": "Multi-LLM Evaluation Playground API",
+    "description": "Local API smoke tests. First call GET Models and copy current free model IDs into the chat request.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:8000"
+    },
+    {
+      "key": "conversationId",
+      "value": ""
+    },
+    {
+      "key": "evaluationId",
+      "value": "1"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/health"
+      }
+    },
+    {
+      "name": "Free Models",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/models"
+      }
+    },
+    {
+      "name": "Validate prompt",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"prompt\":\"Explain Java OOP with examples\"}"
+        },
+        "url": "{{baseUrl}}/api/validate-prompt"
+      }
+    },
+    {
+      "name": "Compare models (replace IDs)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"conversation_id\": null,\n  \"prompt\": \"Explain Java inheritance with a simple example.\",\n  \"model_ids\": [\"replace-with-model-id:free\"],\n  \"temperature\": 0.2,\n  \"max_tokens\": 512\n}"
+        },
+        "url": "{{baseUrl}}/api/chat"
+      }
+    },
+    {
+      "name": "List conversations",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/conversations"
+      }
+    },
+    {
+      "name": "List evaluations",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/evaluations"
+      }
+    },
+    {
+      "name": "Analytics",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/analytics"
+      }
+    },
+    {
+      "name": "Export JSON",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/export?format=json"
+      }
+    },
+    {
+      "name": "Export CSV",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/export?format=csv"
+      }
+    },
+    {
+      "name": "Import JSON backup (example)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"schema_version\": \"1.0\",\n  \"conversations\": [],\n  \"messages\": [],\n  \"evaluations\": []\n}"
+        },
+        "url": "{{baseUrl}}/api/import"
+      }
+    }
+  ]
+}
