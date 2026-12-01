@@ -5,7 +5,9 @@ def calculate_accuracy(response, reference):
 
 
 def calculate_relevance(response, keywords):
-    """Calculate the percentage of expected keywords found."""
+    if not keywords:
+        raise ValueError("Keywords are required")
+
     matched = sum(
         1 for keyword in keywords
         if keyword.lower() in response.lower()
@@ -16,6 +18,10 @@ def calculate_relevance(response, keywords):
 
 def calculate_completeness(response, required_points):
     """Check how many required points are covered."""
+
+    if not required_points:
+        raise ValueError("Required points are required")
+
     matched = sum(
         1 for point in required_points
         if point.lower() in response.lower()
