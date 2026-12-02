@@ -25,3 +25,5 @@ dist/
 # Development backup files - keep local, exclude from GitHub
 *.phase*-backup*
 backend/app/openrouter_backup.py
+
+.vercel/
